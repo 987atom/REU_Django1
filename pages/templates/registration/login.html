@@ -1,0 +1,21 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Вход | Учебный проект Django{% endblock %}
+
+{% block content %}
+<h1>Вход</h1>
+<form method="post" action="{% url 'login' %}" class="post-form" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}<div class="field-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions"><button type="submit">Войти</button></div>
+</form>
+<p><a href="{% url 'signup' %}">Регистрация</a></p>
+{% endblock %}

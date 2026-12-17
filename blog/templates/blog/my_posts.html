@@ -1,0 +1,22 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Мои записи | Учебный проект Django{% endblock %}
+
+{% block content %}
+<h1>Мои записи</h1>
+<ul class="post-list">
+    {% for post in posts %}
+    <li>
+        <h2>{{ post.title }}</h2>
+        <p class="meta">{{ post.created_at|date:"d.m.Y H:i" }}</p>
+        {% if post.is_published %}
+        <p>Опубликовано. <a href="{% url 'blog:post_detail' slug=post.slug %}">Открыть запись</a></p>
+        {% else %}
+        <p>Черновик. <a href="{% url 'blog:post_edit' pk=post.pk %}">Изменить<span class="visually-hidden">: {{ post.title }}</span></a></p>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li>У вас пока нет записей. Создайте первую по ссылке «Новая запись».</li>
+    {% endfor %}
+</ul>
+{% endblock %}

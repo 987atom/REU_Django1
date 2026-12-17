@@ -1,0 +1,10 @@
+{% extends "pages/base.html" %}
+
+{% block title %}О проекте | Учебный проект Django{% endblock %}
+
+{% block content %}
+<h1>О проекте</h1>
+<p><strong>ФИО:</strong> {{ student_name }}</p>
+<p><strong>Группа:</strong> {{ group_name }}</p>
+<p>{{ description }}</p>
+{% endblock %}

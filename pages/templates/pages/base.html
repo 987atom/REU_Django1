@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Учебный проект Django{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <p class="site-name">Веб-приложения на Django</p>
+            <nav class="main-nav" aria-label="Основное меню">
+                <a href="{% url 'index' %}"{% if current_page == 'index' %} class="active" aria-current="page"{% endif %}>Главная</a>
+                <a href="{% url 'about' %}"{% if current_page == 'about' %} class="active" aria-current="page"{% endif %}>О проекте</a>
+                <a href="{% url 'contacts' %}"{% if current_page == 'contacts' %} class="active" aria-current="page"{% endif %}>Контакты</a>
+                <a href="{% url 'blog:post_list' %}"{% if current_page == 'posts' %} class="active" aria-current="page"{% endif %}>Записи</a>
+            </nav>
+            <div class="account-nav">
+                {% if user.is_authenticated %}
+                <span>Пользователь: {{ user.username }}</span>
+                <a href="{% url 'blog:my_posts' %}"{% if current_page == 'my_posts' %} aria-current="page"{% endif %}>Мои записи</a>
+                <a href="{% url 'blog:post_create' %}">Новая запись</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'signup' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        {% if messages %}
+        <ul class="messages" role="status">
+            {% for message in messages %}
+            <li class="message-{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Учебный блог на Django.</p>
+        </div>
+    </footer>
+</body>
+</html>

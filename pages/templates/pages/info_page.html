@@ -1,0 +1,15 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Информационная страница №{{ page_id }}{% endblock %}
+
+{% block content %}
+<h1>Информационная страница №{{ page_id }}</h1>
+<p>Параметр из URL: <code>page_id={{ page_id }}</code>.</p>
+{% if page_id == 1 %}
+<p>Это первая информационная страница.</p>
+{% elif page_id == 2 %}
+<p>Это вторая информационная страница.</p>
+{% else %}
+<p>Это информационная страница с номером {{ page_id }}.</p>
+{% endif %}
+{% endblock %}

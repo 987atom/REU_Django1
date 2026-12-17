@@ -1,0 +1,25 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ page_title }} | Учебный проект Django{% endblock %}
+
+{% block content %}
+<h1>{{ page_title }}</h1>
+<p>Запись сохранится как черновик. Опубликовать её можно в админке.</p>
+<form method="post" action="{% if post %}{% url 'blog:post_edit' pk=post.pk %}{% else %}{% url 'blog:post_create' %}{% endif %}" class="post-form" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="form-field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.errors %}
+        <div class="field-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+        <button type="submit">{% if post %}Сохранить изменения{% else %}Сохранить черновик{% endif %}</button>
+        <a href="{% url 'blog:my_posts' %}">Отмена</a>
+    </div>
+</form>
+{% endblock %}

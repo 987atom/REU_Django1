@@ -1,0 +1,16 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Главная | Учебный проект Django{% endblock %}
+
+{% block content %}
+<h1>Главная</h1>
+<p>Курс: Технологии разработки веб-приложений на Django.</p>
+<h2>Информационные страницы</h2>
+<ul class="info-list">
+    {% for item in quick_links %}
+    <li><a href="{% url 'info_page' page_id=item.id %}">{{ item.label }}</a></li>
+    {% empty %}
+    <li>Информационные страницы пока не добавлены.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

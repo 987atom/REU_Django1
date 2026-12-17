@@ -1,0 +1,13 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ post.title }} | Учебный проект Django{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <h1>{{ post.title }}</h1>
+    <p class="meta">{% if post.author %}Автор: {{ post.author.username }}{% else %}Автор не указан{% endif %}</p>
+    <p class="meta">Создано: <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:"d.m.Y H:i" }}</time></p>
+    <div class="post-body">{{ post.content|linebreaks }}</div>
+    <p><a href="{% url 'blog:post_list' %}">К списку записей</a></p>
+</article>
+{% endblock %}
